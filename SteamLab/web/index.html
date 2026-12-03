@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SteamLab — Water &amp; Steam Properties</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">S<span class="brand-dot">.</span></span><span>SteamLab <small>THE WATER &amp; STEAM WORKSPACE</small></span></div><span class="top-note">Made for curious engineers <span aria-hidden="true">✳</span></span></header>
+  <main>
+    <div class="heading"><div><h1>Let’s find your <em>state.</em></h1><p>Two properties in. A clearer picture of water and steam out.</p></div><span class="model">Powered by <strong>CoolProp</strong></span></div>
+    <div class="layout">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="section-title"><div><h2 id="input-heading">What do you know?</h2><p>Start with any two independent properties.</p></div><span class="step">Your inputs</span></div>
+        <form id="calculator" novalidate>
+          <div id="input-rows"></div>
+          <div class="actions"><button class="primary" type="submit" id="calculate">Calculate state</button><button type="button" class="secondary" id="reset">Reset</button></div>
+          <button type="button" class="text-button" id="example">Load an example <span>↻</span></button>
+          <p id="error" class="error" role="alert" hidden></p>
+        </form>
+        <div class="input-foot"><strong>A little tip</strong><p>At saturation, pressure and temperature are dependent. Use quality or another independent property to define the state.</p></div>
+      </section>
+      <section class="panel results-panel" aria-labelledby="results-heading">
+        <div class="section-title"><div><h2 id="results-heading">The full picture</h2><p>All the properties, in the units you choose.</p></div><span class="step" id="result-status">Awaiting input</span></div>
+        <div id="empty" class="empty"><div class="empty-symbol" aria-hidden="true"><svg viewBox="0 0 180 120" role="presentation"><path class="empty-line" d="M16 99 C38 99 42 13 90 13 S142 99 164 99"/><path class="empty-line secondary-line" d="M30 99 H150"/><circle cx="90" cy="13" r="5"/><circle cx="68" cy="41" r="6" class="empty-point"/></svg></div><h3>A good place to start.</h3><p>Add your two known values, or try an example to see SteamLab in action.</p></div>
+        <div id="result-content" hidden>
+          <div class="phase" id="phase"><div><span>IDENTIFIED STATE</span><h3 id="state"></h3><p id="explanation"></p></div></div>
+          <div class="table-head"><span>PROPERTY</span><span>VALUE</span><span>UNIT</span></div>
+          <div id="results"></div>
+          <div id="quality" class="quality" hidden><div class="quality-label"><strong>Composition by mass</strong><span id="quality-text"></span></div><div class="quality-bar"><span id="quality-fill"></span></div><div class="quality-legend"><span>Liquid</span><span>Vapor</span></div></div>
+          <div class="result-actions"><button class="secondary" id="copy" type="button">Copy results</button><button class="secondary" id="download" type="button">Export CSV</button><span id="copy-status" role="status"></span></div>
+          <details><summary>Calculation notes</summary><div id="notes"></div></details>
+        </div>
+      </section>
+    </div>
+    <section class="reference"><div><h2>Understanding the result</h2><p>Quality is the vapor mass fraction within the saturation dome. It is undefined for compressed liquid and superheated steam.</p></div><div><h3>Supported property pairs</h3><p>P–T, P–x, T–x, P–h, P–s, P–v, P–u, T–h, T–s, T–v and h–s. Some inputs may not produce a unique state.</p></div><div><h3>Mixture relationship</h3><p class="equation">y = y<sub>f</sub> + x(y<sub>g</sub> − y<sub>f</sub>)</p><p>For specific volume, internal energy, enthalpy and entropy.</p></div></section>
+    <footer><span>SteamLab · Engineering Thermodynamics</span><span>CoolProp approval and independent steam-table validation are pending.</span></footer>
+  </main>
+</body>
+</html>
